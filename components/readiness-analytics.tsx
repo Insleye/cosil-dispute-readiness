@@ -14,7 +14,7 @@ export function ReadinessAnalytics() {
   return <>
     {consent === "allow" ? <Script src={`https://www.googletagmanager.com/gtag/js?id=${COSIL_GOOGLE_TAG}`} strategy="afterInteractive" onLoad={() => {
       window.dataLayer = window.dataLayer || [];
-      window.gtag = (...args: unknown[]) => { window.dataLayer?.push(args); };
+      window.gtag = function () { window.dataLayer?.push(arguments); };
       window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
       window.gtag("set", "linker", { domains: ["cosilsolutions.co.uk", "readiness.cosilsolutions.co.uk"], accept_incoming: true });
       window.gtag("js", new Date());
