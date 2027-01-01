@@ -332,7 +332,7 @@ function buildAnalysis(
   let supportText: string;
   if (established.length >= 4 && complexityFactors.length <= 1) {
     supportText =
-      "Your profile suggests you may be able to continue using the Brief as a structured check on your own decision-making. Further support is optional rather than assumed. Membership may be the more proportionate route if you want ongoing dispute-readiness resources.";
+      "Your profile suggests you may be able to continue using the Brief as a structured check on your own decision-making. Further support is optional rather than assumed. You can contact Cosil if your circumstances change or you would like a separately scoped professional assessment.";
   } else if (needs.length >= 2 || complexityFactors.length >= 3) {
     supportText =
       "There are enough moving parts in your profile that an independent strategic review may add value if you want to test the key issues, evidence, exposure and options before taking a further step. That does not mean formal intervention is necessarily required.";
@@ -994,4 +994,5 @@ export function ReadinessAssessment({
     </main>
   );
 }
+
 
