@@ -19,6 +19,7 @@ export async function proxy(request: NextRequest) {
   // Stripe signs webhook POSTs, so redirecting them through guest auth breaks signature verification.
   if (
     pathname === "/" ||
+    pathname === "/membership-waitlist" ||
     pathname.startsWith("/api/auth") ||
     pathname === "/api/stripe/webhook" ||
     pathname === "/api/readiness/activate"
@@ -66,3 +67,4 @@ export const config = {
     "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)",
   ],
 };
+

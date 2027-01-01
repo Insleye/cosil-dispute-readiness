@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { trackReadinessEvent } from "@/lib/readiness-analytics";
 
 type DimensionKey =
   | "issuePosition"
@@ -482,7 +483,7 @@ function downloadBriefPdf(
   addHeading("FURTHER SUPPORT");
   addBody(analysis.supportText);
   addBody(
-    "Cosil Membership: GBP 39/month when launched. Strategic Dispute Consultation: from GBP 495 depending on scope and complexity."
+    "Professional consultancy and mediation are separately commissioned. Scope, deliverables, timescales and fees are agreed before work begins."
   );
   addBody("Further information: https://cosilsolutions.co.uk/");
   addGap();
@@ -618,7 +619,7 @@ export function ReadinessAssessment({
 
   function answerFlag(value: boolean) {
     setFlags((current) => [...current, value]);
-    if (flagIndex === complexityFlags.length - 1) setCompleted(true);
+    if (flagIndex === complexityFlags.length - 1) { setCompleted(true); trackReadinessEvent("readiness_complete"); }
     else setFlagIndex((current) => current + 1);
   }
 
@@ -648,7 +649,7 @@ export function ReadinessAssessment({
             Dispute Readiness Check
           </h1>
           <p className="mt-4 leading-7 text-zinc-600 dark:text-zinc-300">
-            A structured diagnostic designed to help you step back from the
+            A complimentary self-assessment designed to help you step back from the
             immediate dispute, test how clear your current position really is
             and identify what deserves attention before your next decision.
           </p>
@@ -659,7 +660,7 @@ export function ReadinessAssessment({
             to download and retain.
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button onClick={() => setStarted(true)}>Start assessment</Button>
+            <Button onClick={() => { setStarted(true); trackReadinessEvent("readiness_start"); }}>Start assessment</Button>
             <span className="text-sm text-zinc-600 dark:text-zinc-400">
               24 questions plus 5 context questions
             </span>
@@ -966,53 +967,14 @@ export function ReadinessAssessment({
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border p-5">
-              <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                Ongoing support
-              </p>
-              <h3 className="mt-1 font-semibold">Cosil Membership</h3>
-              <p className="mt-1 text-lg font-semibold">£39/month</p>
-              <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
-                Designed for people who want ongoing dispute-readiness
-                resources, a monthly live clinic, general updates and member
-                benefits without moving straight into bespoke support.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Button asChild variant="outline">
-                  <a href="/membership-waitlist">Join the waitlist</a>
-                </Button>
-                <Button asChild variant="ghost">
-                  <a
-                    href="https://whatsapp.com/channel/0029VbDYUmFJf05lwkozbZ01"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Follow Dispute Watch
-                  </a>
-                </Button>
-              </div>
+              <h3 className="font-semibold">Arrange an initial enquiry call</h3>
+              <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">A complimentary 20-minute conversation to establish your requirements and appropriate next steps. It does not include document review or substantive assessment.</p>
+              <Button asChild className="mt-4"><a href="https://bookings.cloud.microsoft/book/CosilSolutionsLimited1@cosilsolutions.co.uk/s/aWl7vnuNNkyzLTKhW7eqxA2?ismsaljsauthenabled" onClick={() => trackReadinessEvent("readiness_booking_click")}>Arrange an initial enquiry call</a></Button>
             </div>
-
             <div className="rounded-xl border p-5">
-              <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                Bespoke strategic review
-              </p>
-              <h3 className="mt-1 font-semibold">Explore further support</h3>
-              <p className="mt-1 text-lg font-semibold">From £495</p>
-              <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
-                A Strategic Dispute Consultation includes advance review of up to
-                20 pages of relevant material, a 30-minute live consultation and
-                a brief written summary. Any additional fee is agreed before
-                the consultation is finalised.
-              </p>
-              <Button asChild className="mt-4">
-                <a
-                  href="https://cosilsolutions.co.uk/dispute-strategy-consultation/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Explore further support
-                </a>
-              </Button>
+              <h3 className="font-semibold">Explore professional support</h3>
+              <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">Independent consultancy and impartial mediation are separately scoped. A Strategic Dispute Consultation includes review of up to 20 pages, a 30-minute consultation and a brief written summary. Fees are agreed before work begins.</p>
+              <Button asChild className="mt-4"><a href="https://cosilsolutions.co.uk/our-services/" onClick={() => trackReadinessEvent("readiness_enquiry_click")}>Explore Cosil's professional services</a></Button>
             </div>
           </div>
         </section>
@@ -1032,3 +994,4 @@ export function ReadinessAssessment({
     </main>
   );
 }
+
