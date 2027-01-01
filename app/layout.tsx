@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://readiness.cosilsolutions.co.uk"),
   title: "Dispute Readiness Check | Cosil Solutions Ltd",
   description:
-    "A structured guide from Cosil Solutions Ltd to help people examine a dispute through six areas of readiness, see what is established and recognise where material uncertainty remains.",
+    "A complimentary self-assessment from Cosil Solutions Ltd to help identify information gaps, assess preparedness and consider appropriate next steps.",
   keywords: [
     "dispute resolution",
     "mediation",
@@ -91,7 +91,7 @@ export default function RootLayout({
   return (
     <html
       className={`${geist.variable} ${geistMono.variable}`}
-      lang="en"
+      lang="en-GB"
       suppressHydrationWarning
     >
       <head>
@@ -115,3 +115,4 @@ export default function RootLayout({
     </html>
   );
 }
+

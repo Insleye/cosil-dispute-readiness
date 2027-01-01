@@ -16,6 +16,7 @@ export function ReadinessAnalytics() {
       window.dataLayer = window.dataLayer || [];
       window.gtag = (...args: unknown[]) => { window.dataLayer?.push(args); };
       window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+      window.gtag("set", "linker", { domains: ["cosilsolutions.co.uk", "readiness.cosilsolutions.co.uk"], accept_incoming: true });
       window.gtag("js", new Date());
       window.gtag("config", COSIL_GOOGLE_TAG, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
       trackReadinessEvent("readiness_visit");
